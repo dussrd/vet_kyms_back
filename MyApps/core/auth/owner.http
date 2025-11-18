@@ -1,0 +1,59 @@
+### ==================== CRUD OWNER CON ADMIN ====================
+@baseUrl = http://localhost:8000
+@token  = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYzNDI3NTUxLCJpYXQiOjE3NjM0MjM5NTEsImp0aSI6ImM4NjYwNTVjYzc0ODRkYmZhOTM5OWQxNTllZDUyMzA4IiwidXNlcl9pZCI6IjUifQ.z7WWpmeiaS7xzR_Vsoyx_jf_JY56Hbq0hCqf8WgaQnM
+
+
+### READ - Listar todos los propietarios (Admin)
+GET {{baseUrl}}/api/owners/
+Authorization: Bearer {{token}}
+
+
+### READ - Ver propietario específico (Admin)
+GET {{baseUrl}}/api/owners/1/
+Authorization: Bearer {{token}}
+
+
+### CREATE - Crear propietario
+POST {{baseUrl}}/api/owners/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "first_name": "María",
+  "last_name": "García Pérez",
+  "phone": "3201234567",
+  "email": "maria.garcia@example.com",
+  "address": "Carrera 15 #45-67, Bogotá",
+  "status": "active"
+}
+
+
+### UPDATE - Actualizar propietario completo (Admin)
+PUT {{baseUrl}}/api/owners/3/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "first_name": "María",
+  "last_name": "García Pérez Actualizada",
+  "phone": "3201111111",
+  "email": "maria.garcia.updated@example.com",
+  "address": "Avenida 68 #123-45, Bogotá",
+  "status": "active"
+}
+
+
+### UPDATE - Actualización parcial (Admin)
+PATCH {{baseUrl}}/api/owners/2/
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "phone": "3202222222",
+  "status": "inactive"
+}
+
+
+### DELETE - Eliminar propietario (Admin)
+DELETE {{baseUrl}}/api/owners/4/
+Authorization: Bearer {{token}}

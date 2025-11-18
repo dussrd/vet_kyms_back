@@ -1,0 +1,65 @@
+@baseUrl = http://localhost:8000
+
+### ==================== AUTENTICACIÓN ====================
+
+### 1. Login como Admin
+POST {{baseUrl}}/api/auth/login/
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "admin123"
+}
+
+### 2. Login como Manager
+POST {{baseUrl}}/api/auth/login/
+Content-Type: application/json
+
+{
+  "username": "manager",
+  "password": "manager123"
+}
+
+### 3. Login como Employee
+POST {{baseUrl}}/api/auth/login/
+Content-Type: application/json
+
+{
+  "username": "employee",
+  "password": "employee123"
+}
+
+### 4. Login como Client
+POST {{baseUrl}}/api/auth/login/
+Content-Type: application/json
+
+{
+  "username": "client",
+  "password": "client123"
+}
+
+### ==================== LOGOUT ====================
+
+### 5. Logout - Invalidar refresh token
+POST {{baseUrl}}/api/auth/logout/
+Content-Type: application/json
+
+{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2MzUxMDM1MSwiaWF0IjoxNzYzNDIzOTUxLCJqdGkiOiI4MWY4N2JhMzliOGI0NzQyYmNjYzBhNjgyZTRjNGZmYSIsInVzZXJfaWQiOiI1In0._NmilcERW4iyfuD0CSZV1FjKpXDUVx1JcPVpsMCKc4s"
+}
+
+### 6. Verificar token
+POST {{baseUrl}}/api/auth/verify/
+Content-Type: application/json
+
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2MzUwOTcwMSwiaWF0IjoxNzYzNDIzMzAxLCJqdGkiOiI1YjViZGVjZmM4N2Y0MGZhODk0NmIxNjM1OTZhZmU1NyIsInVzZXJfaWQiOiIyIn0.FFfAE2MWCXO2PivFJFabr927tQ7194nRoGuEsohqHaA"
+}
+
+### 7. Refresh token
+POST {{baseUrl}}/api/auth/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2MjI2Njk2OCwiaWF0IjoxNzYyMTgwNTY4LCJqdGkiOiI3MjQwODQxYzVlZmU0Y2Q0OTQyYjZlMDY0MDAyYzY2OSIsInVzZXJfaWQiOiIxIn0.EMRAVmY10nxHYoCRAIP7TwmJFt5bYScjS-nRu1Yb32Y"
+}
